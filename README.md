@@ -13,7 +13,7 @@
 
 | # | 项目 | 仓库 | 时间 | 技术点 | 收官标准 | 状态 | 当前版本 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | mini-kv | [mini-kv](https://github.com/duyupeng36/mini-kv) | M8–M12 | C++23、哈希表、跳表、并发读写、CMake/CI | `v1.0` tag + 并发压测报告（内存版，不含持久化） | 未开始 | 无 |
+| 1 | mini-kv | [mini-kv](https://github.com/duyupeng36/mini-kv) | M3–M12 | C++23、哈希表、跳表、并发读写、CMake/CI | `v1.0` tag + 并发压测报告（内存版，不含持久化） | 未开始 | 无 |
 | 2 | user-tcpip | [user-tcpip](https://github.com/duyupeng36/user-tcpip) | M17–M18 | TUN/TAP 或原始套接字、ARP/IP/ICMP、简化 TCP、HTTP | `curl` 能访问自研 HTTP demo | 未开始 | 无 |
 | 3 | mini-db | [mini-db](https://github.com/duyupeng36/mini-db) | M19–M20 | B+ 树、缓冲池（LRU）、WAL、MVCC 或两阶段锁、SQL 解析 | 跑通 SQL 逻辑测试集 | 未开始 | 无 |
 
@@ -31,9 +31,8 @@
 
 | 项目 | 计划时间 | 交付 | 计划出处 |
 | --- | --- | --- | --- |
-| C 容器库 v1.0（`dynarray`/`list`/`stack`/`queue`/`hashmap`/`heap`/跳表/B+ 树） | M3–M7 | 纯 C 实现数据结构第一遍，含跳表、B+ 树、图算法、DP；**接口约定：`void*` 泛型 + 调用方传入比较/析构回调**；统一接口 + Makefile + 测试 + benchmark | backend README「M3–M7」 |
-| `vec` 类 + C++ 基础练习集 | M8 | 把 M7 的 C 容器库用 C++ 重写第一版（RAII + 拷贝控制）+ `vec` 类 + 单元测试 | backend README「M8」 |
-| `my-stl` C++ 容器库 | M12 | 数据结构第二遍（独立成月）：线性结构 + 哈希表 + 跳表 + AVL + B+ 树 + LRU，模板 + concepts + 迭代器 + allocator 重写，与 `void*` 版和 STL 三方对比的 benchmark | backend README「M12」 |
+| `vec` 类 + C++ 基础练习集 | M3 | 把 M2 的 C 容器起头用 C++ 重写第一版（RAII + 拷贝控制）+ `vec` 类 + 单元测试 | backend README「M3」 |
+| `my-stl` C++ 容器库（数据结构单遍） | M7–M11 | 现代 C++ 单遍实现数据结构与算法：模板 + concepts + 迭代器，线性结构/哈希/跳表/AVL/B+ 树/LRU/图/DP，与 STL 对照的 benchmark；M11 收口 `v1.0` | backend README「M7–M11」 |
 | 迷你协程/用户态调度器 | M15 | ucontext 或手写汇编切换 | backend README「M15」 |
 | epoll 并发 echo server | M16 | 与多线程版对比性能与复杂度 | backend README「M16」 |
 | 并发爬虫/下载器 | M22 | 限速、断点续传、取消 + 数据竞争排查报告 | backend README「M22」 |
@@ -43,15 +42,16 @@
 
 拆自 backend README 各月「交付」。每完成一项，在子仓打对应 tag，并更新上表「状态」「当前版本」。
 
-### mini-kv（M8–M12，内存版）
+### mini-kv（M3–M12，内存版）
 
 | 里程碑 | 计划时间 | 交付 | 对应知识 |
 | --- | --- | --- | --- |
-| v0.1 | M8 | 在 C++ 版哈希表上实现 `get/set/del` 内存版 KV + Benchmark 脚本 | C++ 基础、RAII、拷贝控制 |
-| v0.2 | M9 | 自实现跳表作为索引 + 迭代器接口；C++ 模板版序列化器（`std::format`）；用 ranges/concepts 重构一处接口 | 现代 C++、移动语义、模板与 concepts |
-| v0.3 | M10 | 并发读写（读写锁）+ 正确性测试 | C++ 并发原语 |
-| v0.4 | M11 | CMake 化 + GoogleTest 覆盖核心路径 + CI 绿灯 | CMake 工程化、sanitizer |
-| v1.0 | M12 | 发布：单线程 QPS 与并发吞吐的压测报告 + 一篇「我如何设计一个 KV 存储」长文 | 数据结构第二遍 + 综合收官 |
+| v0.1 | M3 | 在 C++ 版哈希表上实现 `get/set/del` 内存版 KV + Benchmark 脚本 | C++ 基础、RAII、拷贝控制 |
+| v0.2 | M4 | C++ 模板版序列化器（`std::format`）；用 ranges/concepts 重构一处接口 | 现代 C++、移动语义、模板与 concepts |
+| v0.3 | M5 | 并发读写（读写锁）+ 正确性测试 | C++ 并发原语 |
+| v0.4 | M6 | CMake 化 + GoogleTest 覆盖核心路径 + CI 绿灯 | CMake 工程化、sanitizer |
+| v0.5 | M10 | 自实现跳表（含迭代器）作为索引落地 | 跳表、模板与迭代器 |
+| v1.0 | M12 | 发布：单线程 QPS 与并发吞吐的压测报告 + 一篇「我如何设计一个 KV 存储」长文 | 数据结构综合 + 工程收官 |
 | Go 版 KV | M21–M22 | 用 Go 重写网络版（TCP 协议 + 并发 handler）；压测 + 火焰图优化，写出「性能优化实录」 | Go 并发、runtime、性能分析 |
 
 > 计划原名 `mini-kv-cpp`，实际仓库名 `mini-kv`，以仓库名为准。**本项目只做内存版**：WAL + 崩溃恢复 + B+ 树索引由 mini-db 在 M19–M20 承载，避免重复实现，也避开「未学文件系统先写崩溃恢复」的依赖倒置。Go 版 KV 归属哪个仓库（M21–M22）未定，定了补进索引。
@@ -93,7 +93,7 @@ Phase 1 毕业验收（M20 末）：三个项目代码整洁、文档完整、�
 2026-12-23 起 backend 的 README 已与实际仓库对齐，本索引与之同步：
 
 - 项目名以**实际仓库名**为准：`mini-kv`（计划原名 `mini-kv-cpp`）、`user-tcpip`、`mini-db`；
-- 排期口径（36 个月 / 3 年）：Phase 1 = M1–M20（C → 数据结构与算法 → C++ → 计组 → 操作系统 → 网络 → 数据库），Phase 2 = M21–M36（Golang 后端开发工程师）；
-- 数据结构学两遍：M3–M7（5 个月）用 C 实现（强化 C），**M12 整月**用 C++ 再实现（强化 C++）；mini-kv 因此落在 M8–M12；
-- 3 年是硬上限，不顺延；落后只能靠月度缓冲与砍范围吸收（见 backend README「目标与时间盒」）；
+- 排期口径（36 个月 / 3 年）：Phase 1 = M1–M20（C → C++ → 数据结构与算法 → 计组 → 操作系统 → 网络 → 数据库，M12 为 mini-kv 收官月），Phase 2 = M21–M36（Golang 后端开发工程师）；
+- 数据结构单遍（2026-12 调整）：M7–M11（5 个月）用现代 C++ 实现、对照 STL；mini-kv 因此落在 M3–M12（随 C++ 与数据结构进度推进）；
+- 3 年是硬上限，不顺延；落后只能靠月度余量与砍范围吸收（见 backend README「学习时间」与「风险与预案」）；
 - `03-blogs/`、`07-resources/` 与 `01-notes/` 下 7 个笔记子仓，README 的目录树已按实际布局书写。
